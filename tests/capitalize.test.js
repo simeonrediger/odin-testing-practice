@@ -29,7 +29,7 @@ test('outputs a string', () => {
 });
 
 test('first letter is a capital letter', () => {
-    const firstLetter = capitalize('abc');
+    const firstLetter = capitalize('abc')[0];
     expect(firstLetter).toBe(firstLetter.toUpperCase());
 });
 
