@@ -3,5 +3,5 @@ export default function reverseString(string) {
         throw new TypeError();
     }
 
-    return '.'.repeat(string.length);
+    return string.split('').reverse().join('');
 }

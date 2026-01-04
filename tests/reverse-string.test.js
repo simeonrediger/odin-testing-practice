@@ -26,3 +26,14 @@ test('returns a same-length string', () => {
     const input = 'abc123';
     expect(reverseString(input).length).toBe(input.length);
 });
+
+test('first character of input is last character of output', () => {
+    const charTest = input => {
+        const output = reverseString(input);
+        expect(output[output.length - 1]).toBe(input[0]);
+    };
+
+    charTest('abc123');
+    charTest('The quick brown fox jumps over the lazy dog.');
+    charTest('');
+});
