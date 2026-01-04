@@ -38,3 +38,7 @@ test('uppercase input matches output', () => {
     const upperCaseInput = input.toUpperCase();
     expect(capitalize(upperCaseInput)).toBe(upperCaseInput);
 });
+
+test('second letter can be lowercase', () => {
+    expect(capitalize('abc')[1]).toBe('b');
+});

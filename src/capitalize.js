@@ -3,5 +3,5 @@ export default function capitalize(string) {
         throw new Error();
     }
 
-    return string.toUpperCase();
+    return string[0]?.toUpperCase() + string.slice(1);
 }
