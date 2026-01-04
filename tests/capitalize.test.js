@@ -24,7 +24,7 @@ test('throws if input is an object', () => {
     expect(() => capitalize({})).toThrow();
 });
 
-test('returns a string', () => {
+test('outputs a string', () => {
     expect(typeof capitalize('abc')).toBe('string');
 });
 
