@@ -11,3 +11,7 @@ test('throws if input is missing', () => {
 test('throws if input is a number', () => {
     expect(() => capitalize(1)).toThrow();
 });
+
+test('throws if input is an object', () => {
+    expect(() => capitalize({})).toThrow();
+});
