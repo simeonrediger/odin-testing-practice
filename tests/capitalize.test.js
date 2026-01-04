@@ -12,6 +12,10 @@ test('throws if input is undefined', () => {
     expect(() => capitalize(undefined)).toThrow();
 });
 
+test('throws if input is null', () => {
+    expect(() => capitalize(null)).toThrow();
+});
+
 test('throws if input is a number', () => {
     expect(() => capitalize(1)).toThrow();
 });
