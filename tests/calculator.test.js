@@ -34,31 +34,21 @@ describe.each([
     ['subtract', calculator.subtract],
     ['multiply', calculator.multiply],
     ['divide', calculator.divide],
-])('%s throws for', (name, method) => {
-    test.each([
-        ['missing', () => method()],
-        ['undefined', () => method(undefined, undefined)],
-        ['null', () => method(null, null)],
-        ['string', () => method('abc', '123')],
-        ['string number', () => method('123', '456')],
-        ['object', () => method({}, [])],
-    ])('%s inputs', (subName, call) => {
-        expect(call).toThrow();
-    });
-
-    test.each([
-        ['2nd arg is missing', () => method(1)],
-        ['1st arg is undefined', () => method(undefined, 1)],
-        ['2nd arg is undefined', () => method(1, undefined)],
-        ['1st arg is null', () => method(null, 1)],
-        ['2nd arg is null', () => method(1, null)],
-        ['1st arg is string', () => method('abc', 1)],
-        ['2nd arg is string', () => method(1, 'abc')],
-        ['1st arg is stringNumber', () => method('123', 1)],
-        ['2nd arg is stringNumber', () => method(1, '123')],
-        ['1st arg is object', () => method({}, 1)],
-        ['2nd arg is object', () => method(1, {})],
-    ])('%s inputs', (subName, call) => {
-        expect(call).toThrow();
+])('%s throws if', (name, method) => {
+    describe.each([
+        ['missing'],
+        ['undefined for', undefined],
+        ['null for', null],
+        ['string for', 'abc'],
+        ['string number for', '123'],
+        ['object for', {}],
+    ])('%s', (argTypePrefix, argTypeValue) => {
+        test.each([
+            ['1st arg', () => method(argTypeValue, 123)],
+            ['2nd arg', () => method(123, argTypeValue)],
+            ['both args', () => method(argTypeValue, argTypeValue)],
+        ])('%s', (whichArg, call) => {
+            expect(call).toThrow();
+        });
     });
 });
