@@ -72,5 +72,6 @@ describe('subtract', () => {
         expect(calculator.subtract(8, 5)).toBe(3);
         expect(calculator.subtract(0.1, 0.2)).toBeCloseTo(-0.1);
         expect(calculator.subtract(965, 472.3)).toBeCloseTo(492.7);
+        expect(calculator.subtract(-0, 0)).toBe(-0);
     });
 });
