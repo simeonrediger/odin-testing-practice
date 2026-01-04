@@ -17,3 +17,7 @@ test.each([
 ])('throws for %s input', (name, call) => {
     expect(call).toThrow();
 });
+
+test('returns a string', () => {
+    expect(typeof reverseString('abc')).toBe('string');
+});
