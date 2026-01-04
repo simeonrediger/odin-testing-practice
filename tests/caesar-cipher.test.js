@@ -52,3 +52,14 @@ describe('throws if 2nd arg is not an integer', () => {
         expect(() => caesarCipher('abc', value)).toThrow();
     });
 });
+
+describe('throws if fewer or more than 2 args are provided', () => {
+    test.each([
+        ['0 args', () => caesarCipher()],
+        ['1 arg', () => caesarCipher('abc')],
+        ['3 args with extra string', () => caesarCipher('abc', 1, 'abc')],
+        ['3 args with extra integer', () => caesarCipher('abc', 1, 1)],
+    ])('%s', (_, call) => {
+        expect(call).toThrow();
+    });
+});
