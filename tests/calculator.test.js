@@ -28,3 +28,20 @@ test.each([
     expect(() => method(-6, 10)).not.toThrow();
     expect(() => method(0.25, 1 / 3)).not.toThrow();
 });
+
+describe.each([
+    ['add', calculator.add],
+    ['subtract', calculator.subtract],
+    ['multiply', calculator.multiply],
+    ['divide', calculator.divide],
+])('%s throws for', (name, method) => {
+    test.each([
+        ['missing', () => method()],
+        ['undefined', () => method(undefined, undefined)],
+        ['null', () => method(null, null)],
+        ['string', () => method('abc', '123')],
+        ['object', () => method({}, [])],
+    ])('%s inputs', (subName, call) => {
+        expect(call).toThrow();
+    });
+});
