@@ -47,3 +47,7 @@ test('all but first letter matches input', () => {
     const input = 'fq28%^&%VGddv5768D';
     expect(capitalize(input).slice(1)).toBe(input.slice(1));
 });
+
+test('capitalizes a lowercase letter', () => {
+    expect(capitalize('a')).toBe('A');
+});
