@@ -1,6 +1,6 @@
 import capitalize from '../src/capitalize.js';
 
-test('throws if input is not a string', () => {
+test('throws if input is missing', () => {
     expect(() => capitalize()).toThrow();
 });
 
