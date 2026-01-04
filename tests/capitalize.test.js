@@ -51,3 +51,7 @@ test('all but first letter matches input', () => {
 test('capitalizes a lowercase letter', () => {
     expect(capitalize('a')).toBe('A');
 });
+
+test('empty string returns empty string', () => {
+    expect(capitalize('')).toBe('');
+});
