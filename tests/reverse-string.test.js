@@ -21,3 +21,8 @@ test.each([
 test('returns a string', () => {
     expect(typeof reverseString('abc')).toBe('string');
 });
+
+test('returns a same-length string', () => {
+    const input = 'abc123';
+    expect(reverseString(input).length).toBe(input.length);
+});
