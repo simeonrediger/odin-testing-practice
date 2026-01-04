@@ -35,6 +35,14 @@ describe.each([
     ['multiply', calculator.multiply],
     ['divide', calculator.divide],
 ])('%s throws if', (name, method) => {
+    test.each([
+        ['no args', () => method()],
+        ['only 1 arg', () => method(1)],
+        ['3 args', () => method(1, 2, 3)],
+    ])('%s provided', (subName, call) => {
+        expect(call).toThrow();
+    });
+
     describe.each([
         ['missing'],
         ['undefined for', undefined],
