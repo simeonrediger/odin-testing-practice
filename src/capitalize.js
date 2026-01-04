@@ -1,3 +1,5 @@
-export default function capitalize() {
-    throw new Error();
+export default function capitalize(string) {
+    if (typeof string !== 'string') {
+        throw new Error();
+    }
 }
