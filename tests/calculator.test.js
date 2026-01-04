@@ -46,4 +46,10 @@ describe.each([
             });
         });
     });
+
+    test('returns a number', () => {
+        expect(typeof operate(1, 2)).toBe('number');
+        expect(typeof operate(-5.2, 142)).toBe('number');
+        expect(typeof operate(9, 0)).toBe('number');
+    });
 });

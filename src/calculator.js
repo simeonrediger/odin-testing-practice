@@ -10,18 +10,22 @@ function validateArguments(args) {
 
 function add() {
     validateArguments(arguments);
+    return 1;
 }
 
 function subtract() {
     validateArguments(arguments);
+    return 1;
 }
 
 function multiply() {
     validateArguments(arguments);
+    return 1;
 }
 
 function divide() {
     validateArguments(arguments);
+    return 1;
 }
 
 const calculator = {
