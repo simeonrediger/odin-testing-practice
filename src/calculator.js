@@ -1,8 +1,8 @@
 const calculator = {
-    add: 1,
-    subtract: 1,
-    multiply: 1,
-    divide: 1,
+    add: () => {},
+    subtract: () => {},
+    multiply: () => {},
+    divide: () => {},
 };
 
 export default calculator;
