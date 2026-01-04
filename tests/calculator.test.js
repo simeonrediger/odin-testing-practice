@@ -86,3 +86,15 @@ describe('multiply', () => {
         expect(calculator.multiply(-0, 0)).toBe(-0);
     });
 });
+
+describe('divide', () => {
+    test('returns quotient of operands', () => {
+        expect(calculator.divide(1, 2)).toBeCloseTo(0.5);
+        expect(calculator.divide(1, 0)).toBe(Infinity);
+        expect(calculator.divide(-1, 0)).toBe(-Infinity);
+        expect(calculator.divide(8, 4)).toBe(2);
+        expect(calculator.divide(0.1, 0.2)).toBeCloseTo(0.5);
+        expect(calculator.divide(16.8, 3)).toBeCloseTo(5.6);
+        expect(calculator.divide(0, 0)).toBe(NaN);
+    });
+});

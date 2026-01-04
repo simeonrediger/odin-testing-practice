@@ -23,9 +23,9 @@ function multiply(operand1, operand2) {
     return operand1 * operand2;
 }
 
-function divide() {
+function divide(operand1, operand2) {
     validateArguments(arguments);
-    return 1;
+    return operand1 / operand2;
 }
 
 const calculator = {
