@@ -61,6 +61,7 @@ describe('add', () => {
         expect(calculator.add(8, 5)).toBe(13);
         expect(calculator.add(0.1, 0.2)).toBeCloseTo(0.3);
         expect(calculator.add(965, 472.3)).toBeCloseTo(1437.3);
+        expect(calculator.add(-0, -0)).toBe(-0);
     });
 });
 
