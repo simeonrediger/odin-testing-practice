@@ -7,3 +7,13 @@ test.each([
 ])('accepts %s', (name, call) => {
     expect(call).not.toThrow();
 });
+
+test.each([
+    ['missing', () => reverseString()],
+    ['undefined', () => reverseString(undefined)],
+    ['null', () => reverseString(null)],
+    ['number', () => reverseString(1)],
+    ['object', () => reverseString({})],
+])('throws for %s input', (name, call) => {
+    expect(call).toThrow();
+});
