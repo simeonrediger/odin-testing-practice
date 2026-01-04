@@ -45,4 +45,20 @@ describe.each([
     ])('%s inputs', (subName, call) => {
         expect(call).toThrow();
     });
+
+    test.each([
+        ['2nd arg is missing', () => method(1)],
+        ['1st arg is undefined', () => method(undefined, 1)],
+        ['2nd arg is undefined', () => method(1, undefined)],
+        ['1st arg is null', () => method(null, 1)],
+        ['2nd arg is null', () => method(1, null)],
+        ['1st arg is string', () => method('abc', 1)],
+        ['2nd arg is string', () => method(1, 'abc')],
+        ['1st arg is stringNumber', () => method('123', 1)],
+        ['2nd arg is stringNumber', () => method(1, '123')],
+        ['1st arg is object', () => method({}, 1)],
+        ['2nd arg is object', () => method(1, {})],
+    ])('%s inputs', (subName, call) => {
+        expect(call).toThrow();
+    });
 });

@@ -1,23 +1,23 @@
-function validateInput(input) {
-    if (typeof input !== 'number') {
+function validateArguments(args) {
+    if ([args[0], args[1]].some(arg => typeof arg !== 'number')) {
         throw TypeError();
     }
 }
 
-function add(input) {
-    validateInput(input);
+function add() {
+    validateArguments(arguments);
 }
 
-function subtract(input) {
-    validateInput(input);
+function subtract() {
+    validateArguments(arguments);
 }
 
-function multiply(input) {
-    validateInput(input);
+function multiply() {
+    validateArguments(arguments);
 }
 
-function divide(input) {
-    validateInput(input);
+function divide() {
+    validateArguments(arguments);
 }
 
 const calculator = {
