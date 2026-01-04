@@ -32,3 +32,9 @@ test('first letter is a capital letter', () => {
     const firstLetter = capitalize('abc');
     expect(firstLetter).toBe(firstLetter.toUpperCase());
 });
+
+test('uppercase input matches output', () => {
+    const input = 'abc';
+    const upperCaseInput = input.toUpperCase();
+    expect(capitalize(upperCaseInput)).toBe(upperCaseInput);
+});
