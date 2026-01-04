@@ -23,3 +23,7 @@ test('throws if input is a number', () => {
 test('throws if input is an object', () => {
     expect(() => capitalize({})).toThrow();
 });
+
+test('returns a string', () => {
+    expect(typeof capitalize('abc')).toBe('string');
+});
