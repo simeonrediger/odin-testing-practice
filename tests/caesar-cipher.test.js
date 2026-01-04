@@ -9,3 +9,21 @@ describe('accepts string as 1st arg', () => {
         expect(() => caesarCipher(string)).not.toThrow();
     });
 });
+
+describe('throws if 1st arg is not a string', () => {
+    test('missing', () => {
+        expect(() => caesarCipher()).toThrow();
+    });
+
+    test.each([
+        ['undefined', undefined],
+        ['null', null],
+        ['boolean', true],
+        ['number', 1],
+        ['object', { abc: 'abc' }],
+        ['array', ['abc']],
+        ['function', () => 'abc'],
+    ])('%s', (_, value) => {
+        expect(() => caesarCipher(value)).toThrow();
+    });
+});
