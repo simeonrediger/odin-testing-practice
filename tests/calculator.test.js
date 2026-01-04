@@ -63,3 +63,13 @@ describe('add', () => {
         expect(calculator.add(965, 472.3)).toBeCloseTo(1437.3);
     });
 });
+
+describe('subtract', () => {
+    test('returns difference of operands', () => {
+        expect(calculator.subtract(1, 2)).toBe(-1);
+        expect(calculator.subtract(-1, 0)).toBe(-1);
+        expect(calculator.subtract(8, 5)).toBe(3);
+        expect(calculator.subtract(0.1, 0.2)).toBeCloseTo(-0.1);
+        expect(calculator.subtract(965, 472.3)).toBeCloseTo(492.7);
+    });
+});
