@@ -75,3 +75,14 @@ describe('subtract', () => {
         expect(calculator.subtract(-0, 0)).toBe(-0);
     });
 });
+
+describe('multiply', () => {
+    test('returns product of operands', () => {
+        expect(calculator.multiply(1, 2)).toBe(2);
+        expect(calculator.multiply(-1, 0)).toBe(-0);
+        expect(calculator.multiply(8, 5)).toBe(40);
+        expect(calculator.multiply(0.1, 0.2)).toBeCloseTo(0.02);
+        expect(calculator.multiply(965, 472.3)).toBeCloseTo(455769.5);
+        expect(calculator.multiply(-0, 0)).toBe(-0);
+    });
+});
