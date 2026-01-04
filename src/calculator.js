@@ -8,9 +8,9 @@ function validateArguments(args) {
     }
 }
 
-function add() {
+function add(operand1, operand2) {
     validateArguments(arguments);
-    return 1;
+    return operand1 + operand2;
 }
 
 function subtract() {

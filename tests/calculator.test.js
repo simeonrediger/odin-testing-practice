@@ -53,3 +53,13 @@ describe.each([
         expect(typeof operate(9, 0)).toBe('number');
     });
 });
+
+describe('add', () => {
+    test('returns sum of operands', () => {
+        expect(calculator.add(1, 2)).toBe(3);
+        expect(calculator.add(-1, 0)).toBe(-1);
+        expect(calculator.add(8, 5)).toBe(13);
+        expect(calculator.add(0.1, 0.2)).toBeCloseTo(0.3);
+        expect(calculator.add(965, 472.3)).toBeCloseTo(1437.3);
+    });
+});
