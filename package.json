@@ -1,7 +1,6 @@
 {
   "name": "testing-practice",
   "version": "1.0.0",
-  "type": "module",
   "main": "index.js",
   "license": "UNLICENSED",
   "scripts": {
