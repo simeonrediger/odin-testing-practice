@@ -6,7 +6,7 @@ describe('accepts string as 1st arg', () => {
         ["'123'", '123'],
         ['empty string', ''],
     ])('%s', (_, string) => {
-        expect(() => caesarCipher(string)).not.toThrow();
+        expect(() => caesarCipher(string, 1)).not.toThrow();
     });
 });
 
@@ -24,12 +24,31 @@ describe('throws if 1st arg is not a string', () => {
         ['array', ['abc']],
         ['function', () => 'abc'],
     ])('%s', (_, value) => {
-        expect(() => caesarCipher(value)).toThrow();
+        expect(() => caesarCipher(value, 1)).toThrow();
     });
 });
 
 describe('accepts integer as 2nd arg', () => {
     test.each([1, 0, -1, 540])('%i', integer => {
         expect(() => caesarCipher('abc', integer)).not.toThrow();
+    });
+});
+
+describe('throws if 2nd arg is not an integer', () => {
+    test('missing', () => {
+        expect(() => caesarCipher('abc')).toThrow();
+    });
+
+    test.each([
+        ['undefined', undefined],
+        ['null', null],
+        ['boolean', true],
+        ['string', '3'],
+        ['object', { shift: 1 }],
+        ['array', [1]],
+        ['function', () => 1],
+        ['non-integer number', 1.5],
+    ])('%s', (_, value) => {
+        expect(() => caesarCipher('abc', value)).toThrow();
     });
 });
