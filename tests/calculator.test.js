@@ -40,6 +40,7 @@ describe.each([
         ['undefined', () => method(undefined, undefined)],
         ['null', () => method(null, null)],
         ['string', () => method('abc', '123')],
+        ['string number', () => method('123', '456')],
         ['object', () => method({}, [])],
     ])('%s inputs', (subName, call) => {
         expect(call).toThrow();
