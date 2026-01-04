@@ -27,3 +27,8 @@ test('throws if input is an object', () => {
 test('returns a string', () => {
     expect(typeof capitalize('abc')).toBe('string');
 });
+
+test('first letter is a capital letter', () => {
+    const firstLetter = capitalize('abc');
+    expect(firstLetter).toBe(firstLetter.toUpperCase());
+});
