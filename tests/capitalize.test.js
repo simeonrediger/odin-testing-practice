@@ -8,6 +8,10 @@ test('throws if input is missing', () => {
     expect(() => capitalize()).toThrow();
 });
 
+test('throws if input is undefined', () => {
+    expect(() => capitalize(undefined)).toThrow();
+});
+
 test('throws if input is a number', () => {
     expect(() => capitalize(1)).toThrow();
 });
