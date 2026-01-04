@@ -37,3 +37,9 @@ test('first character of input is last character of output', () => {
     charTest('The quick brown fox jumps over the lazy dog.');
     charTest('');
 });
+
+test('output is reverse of input', () => {
+    expect(reverseString('abc123')).toBe('321cba');
+    expect(reverseString('The quick brown fox.')).toBe('.xof nworb kciuq ehT');
+    expect(reverseString('7y89^&TCD')).toBe('DCT&^98y7');
+});
