@@ -7,3 +7,7 @@ test('runs if input is a string', () => {
 test('throws if input is missing', () => {
     expect(() => capitalize()).toThrow();
 });
+
+test('throws if input is a number', () => {
+    expect(() => capitalize(1)).toThrow();
+});
