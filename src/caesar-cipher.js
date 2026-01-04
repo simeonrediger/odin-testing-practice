@@ -1,5 +1,12 @@
 export default function caesarCipher(string, shift) {
-    if (arguments.length !== 2) {
+    validateArguments(arguments);
+}
+
+function validateArguments(args) {
+    const string = args[0];
+    const shift = args[1];
+
+    if (args.length !== 2) {
         throw new TypeError('Must provide exactly 2 arguments');
     }
 
