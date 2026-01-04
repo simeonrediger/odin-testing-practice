@@ -1,11 +1,7 @@
 import caesarCipher from '../src/caesar-cipher.js';
 
 describe('accepts string as 1st arg', () => {
-    test.each([
-        ["'abc'", 'abc'],
-        ["'123'", '123'],
-        ['empty string', ''],
-    ])('%s', (_, string) => {
+    test.each(['abc', '123', ''])("'%s'", string => {
         expect(() => caesarCipher(string, 1)).not.toThrow();
     });
 });
