@@ -17,3 +17,14 @@ test.each([
 ])('%s is a method', (name, property) => {
     expect(typeof property).toBe('function');
 });
+
+test.each([
+    ['add', calculator.add],
+    ['subtract', calculator.subtract],
+    ['multiply', calculator.multiply],
+    ['divide', calculator.divide],
+])('%s accepts two numbers', (name, method) => {
+    expect(() => method(1, 2)).not.toThrow();
+    expect(() => method(-6, 10)).not.toThrow();
+    expect(() => method(0.25, 1 / 3)).not.toThrow();
+});
