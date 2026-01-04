@@ -27,3 +27,9 @@ describe('throws if 1st arg is not a string', () => {
         expect(() => caesarCipher(value)).toThrow();
     });
 });
+
+describe('accepts integer as 2nd arg', () => {
+    test.each([1, 0, -1, 540])('%i', integer => {
+        expect(() => caesarCipher('abc', integer)).not.toThrow();
+    });
+});
