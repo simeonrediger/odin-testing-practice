@@ -10,4 +10,14 @@ function validateArguments(args) {
     if (!Array.isArray(args[0])) {
         throw TypeError('Expects an array');
     }
+
+    const array = args[0];
+
+    if (
+        array.some(
+            element => typeof element !== 'number' || Number.isNaN(element),
+        )
+    ) {
+        throw TypeError('Array must only contain numbers');
+    }
 }

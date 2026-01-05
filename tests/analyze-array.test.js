@@ -39,3 +39,18 @@ describe('throws if arg is not an array', () => {
         expect(() => analyzeArray(value)).toThrow();
     });
 });
+
+describe('throws if any array elements are not numbers', () => {
+    test.each([
+        { array: ['123'] },
+        { array: ['abc', '123'] },
+        { array: [1, undefined] },
+        { array: [1, null] },
+        { array: [1, true] },
+        { array: [1, '2'] },
+        { array: [1, [1]] },
+        { array: [1, NaN] },
+    ])('$array', ({ array }) => {
+        expect(() => analyzeArray(array)).toThrow();
+    });
+});
