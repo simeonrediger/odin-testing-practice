@@ -75,3 +75,34 @@ describe('returns same-length string', () => {
         });
     });
 });
+
+describe('returns correct text', () => {
+    test.each([
+        ['abc', 0, 'abc'],
+        ['abc', 1, 'bcd'],
+        ['abc', 15, 'pqr'],
+        ['abc', -1, 'zab'],
+        ['abc', 26, 'abc'],
+        ['abc', -26, 'abc'],
+        ['abc', 87, 'jkl'],
+        ['abc', -134, 'wxy'],
+        ['a', 5, 'f'],
+        ['A', -5, 'V'],
+        ['aA', 10, 'kK'],
+        ['Aa', -10, 'Qq'],
+        ['abc123', 17, 'rst123'],
+        ['aBcDeFgHiJkLmNoPqRsTuVwXyZ', 3, 'dEfGhIjKlMnOpQrStUvWxYzAbC'],
+        ['AbCdEfGhIjKlMnOpQrStUvWxYz', -3, 'XyZaBcDeFgHiJkLmNoPqRsTuVw'],
+        ['', 0, ''],
+        ['', 12, ''],
+        [`asF^AS8 6tf;1[]1hf" dJV'as ds`, -1, `zrE^ZR8 6se;1[]1ge" cIU'zr cr`],
+        ['The quick brown fox...', 7, 'Aol xbpjr iyvdu mve...'],
+        [
+            'Waltz, bad nymph, for quick jigs vex.',
+            -9,
+            'Nrckq, sru epdgy, wfi hlztb azxj mvo.',
+        ],
+    ])("'%s' with shift %i", (string, shift, expectation) => {
+        expect(caesarCipher(string, shift)).toBe(expectation);
+    });
+});
