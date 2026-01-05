@@ -24,3 +24,18 @@ describe('throws if fewer or more than 1 arg provided', () => {
         expect(() => analyzeArray(...args)).toThrow();
     });
 });
+
+describe('throws if arg is not an array', () => {
+    test.each([
+        undefined,
+        null,
+        true,
+        '',
+        'abc',
+        '123',
+        { array: [1] },
+        { num: 1 },
+    ])('%p', value => {
+        expect(() => analyzeArray(value)).toThrow();
+    });
+});
