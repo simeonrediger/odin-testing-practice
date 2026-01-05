@@ -59,3 +59,19 @@ describe('throws if fewer or more than 2 args are provided', () => {
         expect(call).toThrow();
     });
 });
+
+describe('returns same-length string', () => {
+    describe.each([
+        'abc',
+        'a',
+        'abc123',
+        'aBcDeFgHiJkLmNoPqRsTuVwXyZ',
+        'The quick brown fox jumps over the lazy dog.',
+        '',
+        `asF^AS86tf;1[]128hf"dshd'asDdaSads`,
+    ])("'%s'", string => {
+        test.each([1, 5, 0, -3, 26, 31])(`'${string}' with shift %i`, shift => {
+            expect(caesarCipher(string, shift).length).toBe(string.length);
+        });
+    });
+});

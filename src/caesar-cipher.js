@@ -1,5 +1,6 @@
 export default function caesarCipher(string, shift) {
     validateArguments(arguments);
+    return string;
 }
 
 function validateArguments(args) {
