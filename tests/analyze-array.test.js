@@ -71,3 +71,15 @@ describe('returns a plain object', () => {
         expect(Array.isArray(output)).toBe(false);
     });
 });
+
+describe('has average, min, max, and length properties', () => {
+    test.each(validArrays)('$array', ({ array }) => {
+        const output = analyzeArray(array);
+
+        ['average', 'min', 'max'].forEach(property =>
+            expect(Object.hasOwn(output, property)).toBe(true),
+        );
+
+        expect(output.length).toBeDefined();
+    });
+});
