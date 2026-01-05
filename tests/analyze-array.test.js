@@ -143,3 +143,17 @@ describe('returns the correct max', () => {
         }
     });
 });
+
+describe('returns the correct length', () => {
+    test.each([
+        { array: [], expectation: 0 },
+        { array: [1523789], expectation: 1 },
+        { array: [123412, -Infinity], expectation: 2 },
+        { array: [1, 2, 3], expectation: 3 },
+        { array: [-5, 4, 0, 1], expectation: 4 },
+        { array: [4.3, 0.3, 0.1 + 0.2, -9.6, 50, 23], expectation: 6 },
+    ])('$array', ({ array, expectation }) => {
+        const length = analyzeArray(array).length;
+        expect(length).toBeCloseTo(expectation);
+    });
+});

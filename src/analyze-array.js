@@ -5,7 +5,7 @@ export default function analyzeArray(nums) {
         average: getAverage(nums),
         min: getMin(nums),
         max: getMax(nums),
-        length: 0,
+        length: nums.length,
     };
 }
 
