@@ -54,3 +54,20 @@ describe('throws if any array elements are not numbers', () => {
         expect(() => analyzeArray(array)).toThrow();
     });
 });
+
+const validArrays = [
+    { array: [] },
+    { array: [1, 2, 3] },
+    { array: [-5, 4, 0, 1] },
+    { array: [4.3, 0.3, 0.1 + 0.2, -9.6] },
+    { array: [1523789, 143278, 1423, 512389] },
+];
+
+describe('returns a plain object', () => {
+    test.each(validArrays)('$array', ({ array }) => {
+        const output = analyzeArray(array);
+        expect(typeof output).toBe('object');
+        expect(output).not.toBe(null);
+        expect(Array.isArray(output)).toBe(false);
+    });
+});

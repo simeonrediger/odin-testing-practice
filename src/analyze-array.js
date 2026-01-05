@@ -1,5 +1,6 @@
 export default function analyzeArray() {
     validateArguments(arguments);
+    return {};
 }
 
 function validateArguments(args) {
