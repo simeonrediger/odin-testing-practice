@@ -123,3 +123,23 @@ describe('returns the correct min', () => {
         }
     });
 });
+
+describe('returns the correct max', () => {
+    test.each([
+        { array: [], expectation: undefined },
+        { array: [1, 2, 3], expectation: 3 },
+        { array: [-5, 4, 0, 1], expectation: 4 },
+        { array: [Infinity, 8, -2], expectation: Infinity },
+        { array: [1, 6, -Infinity, Infinity], expectation: Infinity },
+        { array: [4.3, 0.3, 0.1 + 0.2, -9.6], expectation: 4.3 },
+        { array: [1523789, 143278, 1423, 512389], expectation: 1523789 },
+    ])('$array', ({ array, expectation }) => {
+        const max = analyzeArray(array).max;
+
+        if (expectation === undefined) {
+            expect(max).toBeUndefined();
+        } else {
+            expect(max).toBeCloseTo(expectation);
+        }
+    });
+});

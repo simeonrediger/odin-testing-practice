@@ -4,7 +4,7 @@ export default function analyzeArray(nums) {
     return {
         average: getAverage(nums),
         min: getMin(nums),
-        max: 0,
+        max: getMax(nums),
         length: 0,
     };
 }
@@ -29,6 +29,13 @@ function getMin(nums) {
     return Math.min(...nums);
 }
 
+function getMax(nums) {
+    if (nums.length === 0) {
+        return undefined;
+    }
+
+    return Math.max(...nums);
+}
 function validateArguments(args) {
     if (args.length !== 1) {
         throw TypeError('Expects exactly 1 argument');
