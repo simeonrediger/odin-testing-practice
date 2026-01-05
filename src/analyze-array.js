@@ -1,12 +1,24 @@
-export default function analyzeArray() {
+export default function analyzeArray(nums) {
     validateArguments(arguments);
 
     return {
-        average: 0,
+        average: getAverage(nums),
         min: 0,
         max: 0,
         length: 0,
     };
+}
+
+function getAverage(nums) {
+    if (
+        nums.length === 0 ||
+        (nums.includes(Infinity) && nums.includes(-Infinity))
+    ) {
+        return undefined;
+    }
+
+    const sum = nums.reduce((sum, num) => (sum += num), 0);
+    return sum / nums.length;
 }
 
 function validateArguments(args) {

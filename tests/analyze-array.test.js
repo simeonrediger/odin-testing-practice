@@ -83,3 +83,23 @@ describe('has average, min, max, and length properties', () => {
         expect(output.length).toBeDefined();
     });
 });
+
+describe('returns the correct average', () => {
+    test.each([
+        { array: [], expectation: undefined },
+        { array: [1, 2, 3], expectation: 2 },
+        { array: [-5, 4, 0, 1], expectation: 0 },
+        { array: [Infinity, 8, -2], expectation: Infinity },
+        { array: [1, 6, -Infinity, Infinity], expectation: undefined },
+        { array: [4.3, 0.3, 0.1 + 0.2, -9.6], expectation: -1.175 },
+        { array: [1523789, 143278, 1423, 512389], expectation: 545219.75 },
+    ])('$array', ({ array, expectation }) => {
+        const average = analyzeArray(array).average;
+
+        if (expectation === undefined) {
+            expect(average).toBeUndefined();
+        } else {
+            expect(average).toBeCloseTo(expectation);
+        }
+    });
+});
