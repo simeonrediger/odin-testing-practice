@@ -3,7 +3,7 @@ export default function analyzeArray(nums) {
 
     return {
         average: getAverage(nums),
-        min: 0,
+        min: getMin(nums),
         max: 0,
         length: 0,
     };
@@ -19,6 +19,14 @@ function getAverage(nums) {
 
     const sum = nums.reduce((sum, num) => (sum += num), 0);
     return sum / nums.length;
+}
+
+function getMin(nums) {
+    if (nums.length === 0) {
+        return undefined;
+    }
+
+    return Math.min(...nums);
 }
 
 function validateArguments(args) {

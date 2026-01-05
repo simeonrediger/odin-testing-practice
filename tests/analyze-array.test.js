@@ -103,3 +103,23 @@ describe('returns the correct average', () => {
         }
     });
 });
+
+describe('returns the correct min', () => {
+    test.each([
+        { array: [], expectation: undefined },
+        { array: [1, 2, 3], expectation: 1 },
+        { array: [-5, 4, 0, 1], expectation: -5 },
+        { array: [Infinity, 8, -2], expectation: -2 },
+        { array: [1, 6, -Infinity, Infinity], expectation: -Infinity },
+        { array: [4.3, 0.3, 0.1 + 0.2, -9.6], expectation: -9.6 },
+        { array: [1523789, 143278, 1423, 512389], expectation: 1423 },
+    ])('$array', ({ array, expectation }) => {
+        const min = analyzeArray(array).min;
+
+        if (expectation === undefined) {
+            expect(min).toBeUndefined();
+        } else {
+            expect(min).toBeCloseTo(expectation);
+        }
+    });
+});
